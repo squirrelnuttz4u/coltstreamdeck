@@ -226,7 +226,7 @@ class DeckConnection(
             while (isActive) {
                 delay(15_000)
                 lastPingSentAt = System.currentTimeMillis()
-                send(ws, MsgType.PING, null, null)
+                sendBare(ws, MsgType.PING)
             }
         }
 
@@ -328,7 +328,7 @@ class DeckConnection(
 
     fun requestProfiles() {
         val ws = socket ?: return
-        send(ws, MsgType.PROFILE_LIST, null, null)
+        sendBare(ws, MsgType.PROFILE_LIST)
     }
 
     fun saveProfile(profile: Profile) {
@@ -343,7 +343,7 @@ class DeckConnection(
 
     fun syncState() {
         val ws = socket ?: return
-        send(ws, MsgType.STATE_SYNC, null, null)
+        sendBare(ws, MsgType.STATE_SYNC)
     }
 
     private fun <T> sendTracked(type: String, serializer: KSerializer<T>, payload: T): String? {
@@ -353,12 +353,18 @@ class DeckConnection(
         return id
     }
 
-    private fun <T> send(ws: WebSocket, type: String, serializer: KSerializer<T>?, payload: T?, id: String? = null) {
-        val element: JsonElement? =
-            if (serializer != null && payload != null) DeckJson.encodeToJsonElement(serializer, payload) else null
+    private fun <T> send(ws: WebSocket, type: String, serializer: KSerializer<T>, payload: T, id: String? = null) {
+        write(ws, type, DeckJson.encodeToJsonElement(serializer, payload), id)
+    }
+
+    /** A frame with no payload, e.g. ping / profile.list / state.sync. */
+    private fun sendBare(ws: WebSocket, type: String, id: String? = null) {
+        write(ws, type, null, id)
+    }
+
+    private fun write(ws: WebSocket, type: String, element: JsonElement?, id: String?) {
         val env = Envelope(v = PROTOCOL_VERSION, type = type, id = id, ts = System.currentTimeMillis(), payload = element)
-        val text = DeckJson.encodeToString(Envelope.serializer(), env)
-        if (!ws.send(text)) {
+        if (!ws.send(DeckJson.encodeToString(Envelope.serializer(), env))) {
             Log.w(TAG, "send queue rejected a $type frame")
         }
     }

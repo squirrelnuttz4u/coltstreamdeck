@@ -32,9 +32,12 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Or just hit Run in Android Studio.
 
-> **Note on Gradle**: the wrapper JAR is not committed. Generate it once with a
-> local Gradle install (`gradle wrapper --gradle-version 8.7`), or open the
-> project in Android Studio, which does it for you.
+> **Note on Gradle**: the wrapper is committed (Gradle 8.7, the minimum AGP
+> 8.5.2 accepts), so `./gradlew` works without a local Gradle install. For a
+> supply-chain-conscious setup, pin the distribution by adding
+> `distributionSha256Sum=<sum>` to `gradle/wrapper/gradle-wrapper.properties` —
+> the value is published at
+> <https://services.gradle.org/distributions/gradle-8.7-bin.zip.sha256>.
 
 ### Release build
 
