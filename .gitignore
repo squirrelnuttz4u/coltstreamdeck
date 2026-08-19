@@ -1,0 +1,20 @@
+# Node
+node_modules/
+host/dist/
+*.tsbuildinfo
+
+# Android
+.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+
+# OS
+.DS_Store
+Thumbs.db

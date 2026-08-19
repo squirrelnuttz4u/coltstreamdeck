@@ -1,0 +1,37 @@
+{
+  "name": "coltdeck-host",
+  "version": "1.0.0",
+  "description": "Colt Stream Deck host daemon - turns an Android phone into a Claude Code control surface over USB (adb reverse) or LAN.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "coltdeck": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node dist/selftest.js",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "@types/ws": "^8.5.12",
+    "typescript": "^5.6.2"
+  },
+  "files": [
+    "dist",
+    "scripts",
+    "hooks",
+    "profiles",
+    "README.md"
+  ]
+}

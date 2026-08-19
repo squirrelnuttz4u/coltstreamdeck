@@ -1,0 +1,330 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "rev": 1,
+  "pages": [
+    {
+      "id": "control",
+      "name": "Control",
+      "icon": "emoji:🎛",
+      "rows": 3,
+      "cols": 4,
+      "buttons": [
+        {
+          "id": "interrupt",
+          "index": 0,
+          "label": "Interrupt",
+          "icon": "emoji:⛔",
+          "color": "#B3261E",
+          "tap": { "type": "claude.control", "control": "interrupt" },
+          "longPress": { "type": "claude.control", "control": "stop" }
+        },
+        {
+          "id": "approve",
+          "index": 1,
+          "label": "Approve",
+          "icon": "emoji:✅",
+          "color": "#1B5E20",
+          "tap": { "type": "claude.control", "control": "accept" }
+        },
+        {
+          "id": "mode",
+          "index": 2,
+          "label": "Mode",
+          "sublabel": "shift+tab",
+          "icon": "emoji:🔁",
+          "color": "#4A3F8F",
+          "tap": { "type": "claude.control", "control": "cycleMode" }
+        },
+        {
+          "id": "transcript",
+          "index": 3,
+          "label": "Transcript",
+          "icon": "emoji:📜",
+          "color": "#37474F",
+          "tap": { "type": "claude.control", "control": "transcript" }
+        },
+        {
+          "id": "continue",
+          "index": 4,
+          "label": "Continue",
+          "icon": "emoji:▶",
+          "color": "#0B5394",
+          "tap": { "type": "claude.prompt", "prompt": "continue", "submit": true }
+        },
+        {
+          "id": "plan",
+          "index": 5,
+          "label": "Plan it",
+          "icon": "emoji:🗺",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Before writing any code, lay out an implementation plan for this and wait for my go-ahead.",
+            "submit": true
+          }
+        },
+        {
+          "id": "tests",
+          "index": 6,
+          "label": "Run tests",
+          "icon": "emoji:🧪",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Run the test suite and fix whatever fails. Report the final output.",
+            "submit": true
+          }
+        },
+        {
+          "id": "review",
+          "index": 7,
+          "label": "Review",
+          "icon": "emoji:🔍",
+          "color": "#0B5394",
+          "tap": { "type": "claude.slash", "command": "code-review", "submit": true }
+        },
+        {
+          "id": "clear",
+          "index": 8,
+          "label": "Clear",
+          "icon": "emoji:🧹",
+          "color": "#5D4037",
+          "confirm": true,
+          "tap": { "type": "claude.control", "control": "clear" }
+        },
+        {
+          "id": "compact",
+          "index": 9,
+          "label": "Compact",
+          "icon": "emoji:🗜",
+          "color": "#5D4037",
+          "tap": { "type": "claude.control", "control": "compact" }
+        },
+        {
+          "id": "todos",
+          "index": 10,
+          "label": "Todos",
+          "icon": "emoji:☑",
+          "color": "#37474F",
+          "tap": { "type": "claude.control", "control": "todo" }
+        },
+        {
+          "id": "to-git",
+          "index": 11,
+          "label": "Git",
+          "sublabel": "page",
+          "icon": "emoji:🌿",
+          "color": "#263238",
+          "tap": { "type": "switchPage", "pageId": "git" }
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "icon": "emoji:🌿",
+      "rows": 3,
+      "cols": 4,
+      "buttons": [
+        {
+          "id": "git-status",
+          "index": 0,
+          "label": "Status",
+          "icon": "emoji:📋",
+          "color": "#263238",
+          "stateKey": "git.branch",
+          "tap": { "type": "git", "op": "status" }
+        },
+        {
+          "id": "git-diff",
+          "index": 1,
+          "label": "Diff",
+          "icon": "emoji:📊",
+          "color": "#263238",
+          "tap": { "type": "git", "op": "diff" }
+        },
+        {
+          "id": "git-log",
+          "index": 2,
+          "label": "Log",
+          "icon": "emoji:🕘",
+          "color": "#263238",
+          "tap": { "type": "git", "op": "log" }
+        },
+        {
+          "id": "git-fetch",
+          "index": 3,
+          "label": "Fetch",
+          "icon": "emoji:⬇",
+          "color": "#263238",
+          "tap": { "type": "git", "op": "fetch" }
+        },
+        {
+          "id": "commit-ai",
+          "index": 4,
+          "label": "AI commit",
+          "icon": "emoji:✍",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Stage everything, write a commit message describing the change, and commit. Do not push.",
+            "submit": true
+          }
+        },
+        {
+          "id": "git-add",
+          "index": 5,
+          "label": "Add all",
+          "icon": "emoji:➕",
+          "color": "#33691E",
+          "tap": { "type": "git", "op": "addAll" }
+        },
+        {
+          "id": "git-commit",
+          "index": 6,
+          "label": "Commit",
+          "sublabel": "wip",
+          "icon": "emoji:💾",
+          "color": "#33691E",
+          "tap": { "type": "git", "op": "commit", "message": "wip" }
+        },
+        {
+          "id": "git-push",
+          "index": 7,
+          "label": "Push",
+          "icon": "emoji:🚀",
+          "color": "#B3261E",
+          "confirm": true,
+          "tap": { "type": "git", "op": "push" }
+        },
+        {
+          "id": "git-pull",
+          "index": 8,
+          "label": "Pull",
+          "icon": "emoji:⬆",
+          "color": "#33691E",
+          "tap": { "type": "git", "op": "pull" }
+        },
+        {
+          "id": "explain-diff",
+          "index": 9,
+          "label": "Explain",
+          "sublabel": "the diff",
+          "icon": "emoji:🧠",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Walk me through the current diff and flag anything that looks wrong.",
+            "submit": true
+          }
+        },
+        {
+          "id": "git-back",
+          "index": 11,
+          "label": "Back",
+          "icon": "emoji:↩",
+          "color": "#37474F",
+          "tap": { "type": "switchPage", "pageId": "control" }
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "icon": "emoji:🖥",
+      "rows": 3,
+      "cols": 4,
+      "buttons": [
+        {
+          "id": "focus-term",
+          "index": 0,
+          "label": "Terminal",
+          "icon": "emoji:🖥",
+          "color": "#37474F",
+          "tap": { "type": "focusWindow", "target": { "app": "Terminal", "match": "Terminal" } }
+        },
+        {
+          "id": "copy",
+          "index": 1,
+          "label": "Copy",
+          "icon": "emoji:📄",
+          "color": "#455A64",
+          "tap": { "type": "hotkey", "keys": "mod+c" }
+        },
+        {
+          "id": "paste",
+          "index": 2,
+          "label": "Paste",
+          "icon": "emoji:📋",
+          "color": "#455A64",
+          "tap": { "type": "hotkey", "keys": "mod+v" }
+        },
+        {
+          "id": "save",
+          "index": 3,
+          "label": "Save",
+          "icon": "emoji:💾",
+          "color": "#455A64",
+          "tap": { "type": "hotkey", "keys": "mod+s" }
+        },
+        {
+          "id": "vol-down",
+          "index": 4,
+          "label": "Vol -",
+          "icon": "emoji:🔉",
+          "color": "#37474F",
+          "holdRepeat": true,
+          "tap": { "type": "media", "key": "voldown" }
+        },
+        {
+          "id": "vol-up",
+          "index": 5,
+          "label": "Vol +",
+          "icon": "emoji:🔊",
+          "color": "#37474F",
+          "holdRepeat": true,
+          "tap": { "type": "media", "key": "volup" }
+        },
+        {
+          "id": "playpause",
+          "index": 6,
+          "label": "Play",
+          "icon": "emoji:⏯",
+          "color": "#37474F",
+          "tap": { "type": "media", "key": "playpause" }
+        },
+        {
+          "id": "mute",
+          "index": 7,
+          "label": "Mute",
+          "icon": "emoji:🔇",
+          "color": "#37474F",
+          "tap": { "type": "media", "key": "mute" }
+        },
+        {
+          "id": "headless-lint",
+          "index": 8,
+          "label": "Lint job",
+          "sublabel": "headless",
+          "icon": "emoji:🤖",
+          "color": "#4A3F8F",
+          "tap": {
+            "type": "claude.headless",
+            "prompt": "Run the project's linter and formatter, fix what they report, and summarise what changed.",
+            "permissionMode": "acceptEdits"
+          },
+          "longPress": { "type": "claude.cancel" }
+        },
+        {
+          "id": "to-control",
+          "index": 11,
+          "label": "Control",
+          "icon": "emoji:🎛",
+          "color": "#263238",
+          "tap": { "type": "switchPage", "pageId": "control" }
+        }
+      ]
+    }
+  ]
+}
