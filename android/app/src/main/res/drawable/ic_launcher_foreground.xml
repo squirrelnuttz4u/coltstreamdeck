@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Keys are inset well inside the 108dp canvas so the adaptive-icon mask
+         never clips them on a round launcher. -->
+    <group android:translateX="30" android:translateY="30">
+        <path android:fillColor="#FF7FB2FF" android:pathData="M0,0h13v13h-13z" />
+        <path android:fillColor="#FF7FB2FF" android:pathData="M17.5,0h13v13h-13z" />
+        <path android:fillColor="#FF4C7FCC" android:pathData="M35,0h13v13h-13z" />
+        <path android:fillColor="#FF4C7FCC" android:pathData="M0,17.5h13v13h-13z" />
+        <path android:fillColor="#FF7FB2FF" android:pathData="M17.5,17.5h13v13h-13z" />
+        <path android:fillColor="#FF7FB2FF" android:pathData="M35,17.5h13v13h-13z" />
+        <path android:fillColor="#FF2E5A99" android:pathData="M0,35h13v13h-13z" />
+        <path android:fillColor="#FF7FB2FF" android:pathData="M17.5,35h13v13h-13z" />
+        <path android:fillColor="#FF2E5A99" android:pathData="M35,35h13v13h-13z" />
+    </group>
+</vector>

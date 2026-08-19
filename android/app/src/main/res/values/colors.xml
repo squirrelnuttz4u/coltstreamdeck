@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="deck_background">#FF0E1114</color>
+    <color name="deck_accent">#FF7FB2FF</color>
+    <color name="ic_launcher_background">#FF14181C</color>
+</resources>

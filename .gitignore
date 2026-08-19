@@ -18,3 +18,4 @@ android/.idea/
 # OS
 .DS_Store
 Thumbs.db
+tools/.kotlin-cache/

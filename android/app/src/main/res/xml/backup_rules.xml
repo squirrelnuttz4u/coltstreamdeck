@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="file" path="deck/" />
+    <!-- Pairing tokens live in hosts.json; excluded so a restored backup on a
+         different phone cannot silently authenticate to your machines. -->
+    <exclude domain="file" path="deck/hosts.json" />
+</full-backup-content>
