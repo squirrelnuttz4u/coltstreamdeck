@@ -6,8 +6,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
@@ -236,7 +239,17 @@ private fun HostEditorDialog(
         onDismissRequest = onDismiss,
         title = { Text("Host") },
         text = {
-            Column {
+            // The deck runs locked to landscape, so with the soft keyboard up there
+            // is very little height left and the lower fields (IP address, port,
+            // token) end up behind it - typing then looks like it does nothing.
+            // heightIn gives the scroll container a bounded height, without which
+            // verticalScroll measures as unbounded and refuses to scroll at all;
+            // once it scrolls, Compose brings the focused field into view itself.
+            Column(
+                Modifier
+                    .heightIn(max = 260.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
                 OutlinedTextField(
                     value = draft.name,
                     onValueChange = { draft = draft.copy(name = it) },
@@ -255,15 +268,26 @@ private fun HostEditorDialog(
                     )
                     FilterChip(
                         selected = draft.transport == Transport.LAN,
-                        onClick = { draft = draft.copy(transport = Transport.LAN) },
+                        onClick = {
+                            // 127.0.0.1 is what USB hosts carry, and it is meaningless
+                            // over Wi-Fi. Clearing it means the field starts empty, so
+                            // typing an address replaces it instead of appending to it
+                            // and producing something like "192.168.2.160127.0.0.1".
+                            val stale = draft.address.isBlank() || draft.address == "127.0.0.1"
+                            draft = draft.copy(
+                                transport = Transport.LAN,
+                                address = if (stale) "" else draft.address,
+                            )
+                        },
                         label = { Text("Wi-Fi") },
                     )
                 }
                 if (draft.transport == Transport.LAN) {
                     OutlinedTextField(
                         value = draft.address,
-                        onValueChange = { draft = draft.copy(address = it) },
+                        onValueChange = { draft = draft.copy(address = it.trim()) },
                         label = { Text("IP address") },
+                        placeholder = { Text("192.168.1.50") },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
