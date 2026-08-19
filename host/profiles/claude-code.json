@@ -1,7 +1,7 @@
 {
   "id": "claude-code",
   "name": "Claude Code",
-  "rev": 1,
+  "rev": 4,
   "pages": [
     {
       "id": "control",
@@ -16,8 +16,14 @@
           "label": "Interrupt",
           "icon": "emoji:⛔",
           "color": "#B3261E",
-          "tap": { "type": "claude.control", "control": "interrupt" },
-          "longPress": { "type": "claude.control", "control": "stop" }
+          "tap": {
+            "type": "claude.control",
+            "control": "interrupt"
+          },
+          "longPress": {
+            "type": "claude.control",
+            "control": "stop"
+          }
         },
         {
           "id": "approve",
@@ -25,7 +31,10 @@
           "label": "Approve",
           "icon": "emoji:✅",
           "color": "#1B5E20",
-          "tap": { "type": "claude.control", "control": "accept" }
+          "tap": {
+            "type": "claude.control",
+            "control": "accept"
+          }
         },
         {
           "id": "mode",
@@ -34,7 +43,10 @@
           "sublabel": "shift+tab",
           "icon": "emoji:🔁",
           "color": "#4A3F8F",
-          "tap": { "type": "claude.control", "control": "cycleMode" }
+          "tap": {
+            "type": "claude.control",
+            "control": "cycleMode"
+          }
         },
         {
           "id": "transcript",
@@ -42,7 +54,10 @@
           "label": "Transcript",
           "icon": "emoji:📜",
           "color": "#37474F",
-          "tap": { "type": "claude.control", "control": "transcript" }
+          "tap": {
+            "type": "claude.control",
+            "control": "transcript"
+          }
         },
         {
           "id": "continue",
@@ -50,7 +65,11 @@
           "label": "Continue",
           "icon": "emoji:▶",
           "color": "#0B5394",
-          "tap": { "type": "claude.prompt", "prompt": "continue", "submit": true }
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "continue",
+            "submit": true
+          }
         },
         {
           "id": "plan",
@@ -82,7 +101,11 @@
           "label": "Review",
           "icon": "emoji:🔍",
           "color": "#0B5394",
-          "tap": { "type": "claude.slash", "command": "code-review", "submit": true }
+          "tap": {
+            "type": "claude.slash",
+            "command": "code-review",
+            "submit": true
+          }
         },
         {
           "id": "clear",
@@ -91,7 +114,10 @@
           "icon": "emoji:🧹",
           "color": "#5D4037",
           "confirm": true,
-          "tap": { "type": "claude.control", "control": "clear" }
+          "tap": {
+            "type": "claude.control",
+            "control": "clear"
+          }
         },
         {
           "id": "compact",
@@ -99,7 +125,10 @@
           "label": "Compact",
           "icon": "emoji:🗜",
           "color": "#5D4037",
-          "tap": { "type": "claude.control", "control": "compact" }
+          "tap": {
+            "type": "claude.control",
+            "control": "compact"
+          }
         },
         {
           "id": "todos",
@@ -107,7 +136,10 @@
           "label": "Todos",
           "icon": "emoji:☑",
           "color": "#37474F",
-          "tap": { "type": "claude.control", "control": "todo" }
+          "tap": {
+            "type": "claude.control",
+            "control": "todo"
+          }
         },
         {
           "id": "to-git",
@@ -116,7 +148,75 @@
           "sublabel": "page",
           "icon": "emoji:🌿",
           "color": "#263238",
-          "tap": { "type": "switchPage", "pageId": "git" }
+          "tap": {
+            "type": "switchPage",
+            "pageId": "git"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "name": "Choose",
+      "icon": "emoji:🎚",
+      "rows": 3,
+      "cols": 4,
+      "buttons": [
+        {
+          "id": "choice-up",
+          "index": 0,
+          "label": "Up",
+          "icon": "emoji:⬆️",
+          "color": "#37474F",
+          "tap": {
+            "type": "hotkey",
+            "keys": "up"
+          }
+        },
+        {
+          "id": "choice-down",
+          "index": 1,
+          "label": "Down",
+          "icon": "emoji:⬇️",
+          "color": "#37474F",
+          "tap": {
+            "type": "hotkey",
+            "keys": "down"
+          }
+        },
+        {
+          "id": "choice-pick",
+          "index": 2,
+          "label": "Select",
+          "icon": "emoji:↩️",
+          "color": "#1B5E20",
+          "tap": {
+            "type": "hotkey",
+            "keys": "enter"
+          }
+        },
+        {
+          "id": "choice-esc",
+          "index": 3,
+          "label": "Escape",
+          "icon": "emoji:⛔",
+          "color": "#B3261E",
+          "tap": {
+            "type": "claude.control",
+            "control": "interrupt"
+          }
+        },
+        {
+          "id": "choice-back",
+          "index": 11,
+          "label": "Control",
+          "sublabel": "page",
+          "icon": "emoji:🎛",
+          "color": "#263238",
+          "tap": {
+            "type": "switchPage",
+            "pageId": "control"
+          }
         }
       ]
     },
@@ -134,7 +234,10 @@
           "icon": "emoji:📋",
           "color": "#263238",
           "stateKey": "git.branch",
-          "tap": { "type": "git", "op": "status" }
+          "tap": {
+            "type": "git",
+            "op": "status"
+          }
         },
         {
           "id": "git-diff",
@@ -142,7 +245,10 @@
           "label": "Diff",
           "icon": "emoji:📊",
           "color": "#263238",
-          "tap": { "type": "git", "op": "diff" }
+          "tap": {
+            "type": "git",
+            "op": "diff"
+          }
         },
         {
           "id": "git-log",
@@ -150,7 +256,10 @@
           "label": "Log",
           "icon": "emoji:🕘",
           "color": "#263238",
-          "tap": { "type": "git", "op": "log" }
+          "tap": {
+            "type": "git",
+            "op": "log"
+          }
         },
         {
           "id": "git-fetch",
@@ -158,7 +267,10 @@
           "label": "Fetch",
           "icon": "emoji:⬇",
           "color": "#263238",
-          "tap": { "type": "git", "op": "fetch" }
+          "tap": {
+            "type": "git",
+            "op": "fetch"
+          }
         },
         {
           "id": "commit-ai",
@@ -178,7 +290,10 @@
           "label": "Add all",
           "icon": "emoji:➕",
           "color": "#33691E",
-          "tap": { "type": "git", "op": "addAll" }
+          "tap": {
+            "type": "git",
+            "op": "addAll"
+          }
         },
         {
           "id": "git-commit",
@@ -187,7 +302,11 @@
           "sublabel": "wip",
           "icon": "emoji:💾",
           "color": "#33691E",
-          "tap": { "type": "git", "op": "commit", "message": "wip" }
+          "tap": {
+            "type": "git",
+            "op": "commit",
+            "message": "wip"
+          }
         },
         {
           "id": "git-push",
@@ -196,7 +315,10 @@
           "icon": "emoji:🚀",
           "color": "#B3261E",
           "confirm": true,
-          "tap": { "type": "git", "op": "push" }
+          "tap": {
+            "type": "git",
+            "op": "push"
+          }
         },
         {
           "id": "git-pull",
@@ -204,7 +326,10 @@
           "label": "Pull",
           "icon": "emoji:⬆",
           "color": "#33691E",
-          "tap": { "type": "git", "op": "pull" }
+          "tap": {
+            "type": "git",
+            "op": "pull"
+          }
         },
         {
           "id": "explain-diff",
@@ -225,7 +350,150 @@
           "label": "Back",
           "icon": "emoji:↩",
           "color": "#37474F",
-          "tap": { "type": "switchPage", "pageId": "control" }
+          "tap": {
+            "type": "switchPage",
+            "pageId": "control"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prompts",
+      "name": "Prompts",
+      "icon": "emoji:💬",
+      "rows": 3,
+      "cols": 4,
+      "buttons": [
+        {
+          "id": "explain",
+          "index": 0,
+          "label": "Explain",
+          "icon": "emoji:💡",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Explain what this code does, briefly.",
+            "submit": true
+          }
+        },
+        {
+          "id": "why-fail",
+          "index": 1,
+          "label": "Why fail?",
+          "icon": "emoji:🐛",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Diagnose the failure above. Find the root cause before proposing a fix.",
+            "submit": true
+          }
+        },
+        {
+          "id": "smaller",
+          "index": 2,
+          "label": "Simplify",
+          "icon": "emoji:✂",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Simplify what you just wrote without changing behaviour.",
+            "submit": true
+          }
+        },
+        {
+          "id": "add-tests",
+          "index": 3,
+          "label": "Add tests",
+          "icon": "emoji:🧾",
+          "color": "#0B5394",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Add tests covering the change you just made, then run them.",
+            "submit": true
+          }
+        },
+        {
+          "id": "keep-going",
+          "index": 4,
+          "label": "Keep going",
+          "icon": "emoji:⏩",
+          "color": "#1B5E20",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Looks right. Keep going.",
+            "submit": true
+          }
+        },
+        {
+          "id": "undo-that",
+          "index": 5,
+          "label": "Undo that",
+          "icon": "emoji:↩",
+          "color": "#B3261E",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Revert that last change, it was wrong.",
+            "submit": true
+          }
+        },
+        {
+          "id": "no-comments",
+          "index": 6,
+          "label": "Less noise",
+          "icon": "emoji:🤫",
+          "color": "#37474F",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Too verbose. Drop the redundant comments and keep the code tight.",
+            "submit": true
+          }
+        },
+        {
+          "id": "summarise",
+          "index": 7,
+          "label": "Recap",
+          "icon": "emoji:📝",
+          "color": "#37474F",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "Recap what you have changed so far in this session.",
+            "submit": true
+          }
+        },
+        {
+          "id": "yes",
+          "index": 8,
+          "label": "Yes",
+          "icon": "emoji:👍",
+          "color": "#1B5E20",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "yes",
+            "submit": true
+          }
+        },
+        {
+          "id": "no",
+          "index": 9,
+          "label": "No",
+          "icon": "emoji:👎",
+          "color": "#B3261E",
+          "tap": {
+            "type": "claude.prompt",
+            "prompt": "no",
+            "submit": true
+          }
+        },
+        {
+          "id": "to-system",
+          "index": 11,
+          "label": "System",
+          "icon": "emoji:🖥",
+          "color": "#263238",
+          "tap": {
+            "type": "switchPage",
+            "pageId": "system"
+          }
         }
       ]
     },
@@ -242,7 +510,13 @@
           "label": "Terminal",
           "icon": "emoji:🖥",
           "color": "#37474F",
-          "tap": { "type": "focusWindow", "target": { "app": "Terminal", "match": "Terminal" } }
+          "tap": {
+            "type": "focusWindow",
+            "target": {
+              "app": "Terminal",
+              "match": "Terminal"
+            }
+          }
         },
         {
           "id": "copy",
@@ -250,7 +524,10 @@
           "label": "Copy",
           "icon": "emoji:📄",
           "color": "#455A64",
-          "tap": { "type": "hotkey", "keys": "mod+c" }
+          "tap": {
+            "type": "hotkey",
+            "keys": "mod+c"
+          }
         },
         {
           "id": "paste",
@@ -258,7 +535,10 @@
           "label": "Paste",
           "icon": "emoji:📋",
           "color": "#455A64",
-          "tap": { "type": "hotkey", "keys": "mod+v" }
+          "tap": {
+            "type": "hotkey",
+            "keys": "mod+v"
+          }
         },
         {
           "id": "save",
@@ -266,7 +546,10 @@
           "label": "Save",
           "icon": "emoji:💾",
           "color": "#455A64",
-          "tap": { "type": "hotkey", "keys": "mod+s" }
+          "tap": {
+            "type": "hotkey",
+            "keys": "mod+s"
+          }
         },
         {
           "id": "vol-down",
@@ -275,7 +558,10 @@
           "icon": "emoji:🔉",
           "color": "#37474F",
           "holdRepeat": true,
-          "tap": { "type": "media", "key": "voldown" }
+          "tap": {
+            "type": "media",
+            "key": "voldown"
+          }
         },
         {
           "id": "vol-up",
@@ -284,7 +570,10 @@
           "icon": "emoji:🔊",
           "color": "#37474F",
           "holdRepeat": true,
-          "tap": { "type": "media", "key": "volup" }
+          "tap": {
+            "type": "media",
+            "key": "volup"
+          }
         },
         {
           "id": "playpause",
@@ -292,7 +581,10 @@
           "label": "Play",
           "icon": "emoji:⏯",
           "color": "#37474F",
-          "tap": { "type": "media", "key": "playpause" }
+          "tap": {
+            "type": "media",
+            "key": "playpause"
+          }
         },
         {
           "id": "mute",
@@ -300,7 +592,10 @@
           "label": "Mute",
           "icon": "emoji:🔇",
           "color": "#37474F",
-          "tap": { "type": "media", "key": "mute" }
+          "tap": {
+            "type": "media",
+            "key": "mute"
+          }
         },
         {
           "id": "headless-lint",
@@ -314,7 +609,9 @@
             "prompt": "Run the project's linter and formatter, fix what they report, and summarise what changed.",
             "permissionMode": "acceptEdits"
           },
-          "longPress": { "type": "claude.cancel" }
+          "longPress": {
+            "type": "claude.cancel"
+          }
         },
         {
           "id": "to-control",
@@ -322,7 +619,10 @@
           "label": "Control",
           "icon": "emoji:🎛",
           "color": "#263238",
-          "tap": { "type": "switchPage", "pageId": "control" }
+          "tap": {
+            "type": "switchPage",
+            "pageId": "control"
+          }
         }
       ]
     }

@@ -4,21 +4,32 @@
 
   Over USB the traffic never leaves the cable: adb reverse forwards the phone's
   loopback socket straight to the host process, so there is no network segment
-  for anyone to sit on. Over Wi-Fi the traffic is confined to private address
-  ranges. TLS here would mean shipping a certificate authority and teaching the
-  user to trust it, which buys nothing against a threat model where the attacker
-  is already inside your LAN - the pairing token is what authenticates a deck.
+  for anyone to sit on. Over Wi-Fi the traffic is confined to a LAN. TLS here
+  would mean shipping a certificate authority and teaching the user to trust it,
+  which buys nothing against a threat model where the attacker is already inside
+  your LAN. The pairing token is what authenticates a deck.
 
-  Cleartext is therefore allowed only for loopback and RFC 1918 ranges; anything
-  on the public internet is still blocked.
+  WHY THIS IS NO LONGER A LIST OF PRIVATE RANGES
+
+  This file used to carry <domain includeSubdomains="true">192.168.0.0</domain>
+  and friends, intending "allow cleartext on RFC 1918". That does not work:
+  Android's network security config matches domain entries as hostnames, not as
+  CIDR blocks, and includeSubdomains applies to DNS labels. So the entry matched
+  only the literal string "192.168.0.0", and every real LAN address (192.168.2.160,
+  say) fell through to base-config and was blocked. The failure is invisible on
+  API 23, where the config is ignored entirely, and only bites on API 24+, which
+  is exactly where a Galaxy S7 on Android 7 lands.
+
+  Since the user types an arbitrary LAN address at runtime, no static list can
+  express the intent. Cleartext is therefore permitted, and the pairing token
+  remains the thing that actually authenticates a connection.
+
+  NOTE: this is strictly weaker than the old comment claimed. A deck pointed at
+  a public host would now be allowed to speak cleartext to it. To enforce the
+  original guarantee properly it belongs in code: validate that a LAN host's
+  address is loopback or RFC 1918 before connecting, and surface a clear error
+  when it is not.
 -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false" />
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">127.0.0.1</domain>
-        <domain includeSubdomains="false">localhost</domain>
-        <domain includeSubdomains="true">10.0.0.0</domain>
-        <domain includeSubdomains="true">192.168.0.0</domain>
-        <domain includeSubdomains="true">172.16.0.0</domain>
-    </domain-config>
+    <base-config cleartextTrafficPermitted="true" />
 </network-security-config>
