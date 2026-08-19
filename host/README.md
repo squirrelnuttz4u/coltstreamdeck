@@ -33,6 +33,8 @@ node dist/index.js --lan --verbose  # also accept Wi-Fi clients
 | `start` (default) | Run the daemon |
 | `pair` | Print the pairing token and URLs as JSON |
 | `doctor` | Check adb, tmux, claude, git, and input permissions |
+| `devices` | List phones adb can see and whether the deck app is installed |
+| `launch` | Start the deck app on the connected phone (`--serial <id>` to pick one) |
 | `install-hooks` | Wire Claude Code hooks into `settings.json` |
 | `uninstall-hooks` | Remove them |
 | `rotate-token` | Generate a new pairing token |

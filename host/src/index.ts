@@ -22,6 +22,8 @@ Usage:
                                 Wire Claude Code hooks into settings.json
   coltdeck uninstall-hooks [--project [dir]]
   coltdeck doctor               Check adb, tmux, claude and permissions
+  coltdeck devices              List phones adb can see
+  coltdeck launch               Start the deck app on the connected phone
   coltdeck config               Print the resolved configuration
   coltdeck rotate-token         Generate a new pairing token
   coltdeck --help
@@ -123,6 +125,62 @@ function printBanner(port: number, bind: string, token: string, lan: boolean): v
   }
   lines.push('', `  Pairing token:      ${token}`, '', '  Ctrl+C to stop.', '');
   console.log(lines.join('\n'));
+}
+
+/** Shared helper for the adb-only subcommands. */
+async function withAdb<T>(fn: (adb: AdbManager, cfg: ReturnType<typeof loadConfig>) => Promise<T>): Promise<T> {
+  const cfg = loadConfig();
+  setLogLevel(cfg.logLevel);
+  const adb = new AdbManager({ path: cfg.adb.path, port: cfg.port, pollMs: 999_999 });
+  await adb.start();
+  try {
+    return await fn(adb, cfg);
+  } finally {
+    await adb.stop();
+  }
+}
+
+async function cmdDevices(): Promise<void> {
+  await withAdb(async (adb) => {
+    if (!adb.available) {
+      console.error('adb not found. Install Android platform-tools or set adb.path in config.json.');
+      process.exitCode = 1;
+      return;
+    }
+    const devices = adb.devices;
+    if (devices.length === 0) {
+      console.log('No devices. Check the cable is a data cable and USB debugging is on.');
+      return;
+    }
+    for (const d of devices) {
+      const installed = d.state === 'device' ? await adb.installedPackages(d.serial) : [];
+      const app = installed.length > 0 ? installed.join(', ') : 'deck app not installed';
+      console.log(`  ${d.serial}  ${d.state.padEnd(12)} ${d.model ?? ''}  [${app}]`);
+      if (d.state === 'unauthorized') {
+        console.log('    -> accept the "Allow USB debugging" prompt on the phone');
+      }
+    }
+  });
+}
+
+async function cmdLaunch(argv: string[]): Promise<void> {
+  await withAdb(async (adb, cfg) => {
+    if (!adb.available) {
+      console.error('adb not found. Install Android platform-tools or set adb.path in config.json.');
+      process.exitCode = 1;
+      return;
+    }
+    const serial = argValue(argv, 'serial');
+    const started = await adb.launchApp(serial);
+    if (started) {
+      console.log(`Launched ${started}.`);
+      console.log(`The app should reach this host at 127.0.0.1:${cfg.port} once the daemon is running.`);
+    } else {
+      console.error('Could not launch the deck app. Is it installed, and is the phone unlocked?');
+      console.error('  adb install -r android/app/build/outputs/apk/debug/app-debug.apk');
+      process.exitCode = 1;
+    }
+  });
 }
 
 async function cmdPair(): Promise<void> {
@@ -239,6 +297,10 @@ async function main(): Promise<void> {
       return cmdPair();
     case 'doctor':
       return cmdDoctor();
+    case 'devices':
+      return cmdDevices();
+    case 'launch':
+      return cmdLaunch(argv);
     case 'install-hooks':
       return cmdInstallHooks(argv);
     case 'uninstall-hooks':

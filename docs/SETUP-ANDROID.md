@@ -24,13 +24,69 @@ cd android
 
 Output: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-Install over USB:
+## Installing and launching
+
+### The quick version
 
 ```bash
+# 1. phone: USB debugging on, plugged in, "Allow USB debugging" accepted
+cd host && node dist/index.js devices     # confirm adb sees it
+
+# 2. build and install
+cd ../android && ./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+
+# 3. launch it
+cd ../host && node dist/index.js launch
 ```
 
-Or just hit Run in Android Studio.
+Or just hit **Run** in Android Studio, which does the build, install and launch
+in one step.
+
+### The package name gotcha
+
+The debug build carries an `applicationIdSuffix`, so it installs as
+**`com.coltstreamdeck.deck.debug`**, not `com.coltstreamdeck.deck`. Debug and
+release therefore install side by side as two separate apps, and a launch
+command aimed at the wrong id silently does nothing.
+
+`coltdeck launch` tries the debug id first and falls back to the release one.
+To do it by hand:
+
+```bash
+adb shell monkey -p com.coltstreamdeck.deck.debug -c android.intent.category.LAUNCHER 1
+```
+
+`coltdeck devices` shows which ids are actually present:
+
+```
+  ce0417... device       SM G930F  [com.coltstreamdeck.deck.debug]
+```
+
+### If `adb install` fails
+
+| Error | Fix |
+|---|---|
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | A build signed with a different key is already there. `adb uninstall com.coltstreamdeck.deck.debug` first. |
+| `INSTALL_FAILED_USER_RESTRICTED` | Samsung blocks USB installs until *Developer options → Install via USB* is on. On some carrier firmware you must be signed into a Samsung account for that toggle to appear. |
+| `INSTALL_FAILED_OLDER_SDK` | You built with a `minSdk` above 26. The S7 tops out at Android 8.0. |
+| `device unauthorized` | Accept the prompt on the phone; if none appears, *Developer options → Revoke USB debugging authorisations*, then replug. |
+| `no devices/emulators found` | Almost always a charge-only cable. |
+
+### Building without Android Studio
+
+```bash
+# one-time: command-line SDK
+sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+export ANDROID_HOME=$HOME/Android/Sdk        # wherever you installed it
+```
+
+The wrapper handles Gradle itself, so `./gradlew :app:assembleDebug` is all you
+need after that. If Gradle cannot find the SDK, create `android/local.properties`:
+
+```properties
+sdk.dir=/Users/you/Library/Android/sdk
+```
 
 > **Note on Gradle**: the wrapper is committed (Gradle 8.7, the minimum AGP
 > 8.5.2 accepts), so `./gradlew` works without a local Gradle install. For a

@@ -226,21 +226,53 @@ export class AdbManager extends EventEmitter {
     }
   }
 
-  /** Launch the deck app on a connected phone (used by `coltdeck launch`). */
-  async launchApp(serial?: string): Promise<boolean> {
+  /**
+   * Package ids the deck app can be installed under. The debug build carries
+   * an `.debug` applicationIdSuffix, and that is the one people install first,
+   * so it is tried before the release id.
+   */
+  static readonly PACKAGES = ['com.coltstreamdeck.deck.debug', 'com.coltstreamdeck.deck'] as const;
+
+  /** Package ids actually present on the device, in PACKAGES order. */
+  async installedPackages(serial?: string): Promise<string[]> {
     const target = serial ?? this.devices.find((d) => d.state === 'device')?.serial;
-    if (!target) return false;
-    const res = await this.adb([
-      '-s',
-      target,
-      'shell',
-      'monkey',
-      '-p',
-      'com.coltstreamdeck.deck',
-      '-c',
-      'android.intent.category.LAUNCHER',
-      '1',
-    ]);
-    return res.code === 0;
+    if (!target) return [];
+    const res = await this.adb(['-s', target, 'shell', 'pm', 'list', 'packages']);
+    if (res.code !== 0) return [];
+    return AdbManager.PACKAGES.filter((p) => res.stdout.includes(`package:${p}`));
+  }
+
+  /**
+   * Launch the deck app on a connected phone (used by `coltdeck launch`).
+   * Returns the package that was started, or null when nothing could be.
+   */
+  async launchApp(serial?: string): Promise<string | null> {
+    const target = serial ?? this.devices.find((d) => d.state === 'device')?.serial;
+    if (!target) return null;
+
+    const installed = await this.installedPackages(target);
+    if (installed.length === 0) {
+      log.warn(`neither ${AdbManager.PACKAGES.join(' nor ')} is installed on ${target}`);
+      return null;
+    }
+
+    for (const pkg of installed) {
+      const res = await this.adb([
+        '-s',
+        target,
+        'shell',
+        'monkey',
+        '-p',
+        pkg,
+        '-c',
+        'android.intent.category.LAUNCHER',
+        '1',
+      ]);
+      // monkey exits 0 even when it injects nothing, so check what it reported.
+      if (res.code === 0 && !/No activities found/i.test(res.stdout + res.stderr)) {
+        return pkg;
+      }
+    }
+    return null;
   }
 }

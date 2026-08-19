@@ -111,8 +111,16 @@ prompts can be answered there. Restart any running Claude Code session.
 ### 3. On the phone
 
 1. Enable *Developer options → USB debugging*, plug in, accept the
-   **Allow USB debugging** prompt.
-2. Install the app (`android/`, see [docs/SETUP-ANDROID.md](docs/SETUP-ANDROID.md)).
+   **Allow USB debugging** prompt. Check the computer sees it:
+   `node dist/index.js devices`
+2. Build and install the app — details in
+   [docs/SETUP-ANDROID.md](docs/SETUP-ANDROID.md):
+   ```bash
+   cd android && ./gradlew :app:assembleDebug
+   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   cd ../host && node dist/index.js launch
+   ```
+   Note the debug build installs as `com.coltstreamdeck.deck.debug`.
 3. Open **Hosts**, and for each machine set the **port** and paste its
    **pairing token**.
 
@@ -202,6 +210,8 @@ coltdeck [start]          Run the daemon
   --verbose               Debug logging
 coltdeck pair             Print token + connection details as JSON
 coltdeck doctor           Check adb, tmux, claude, and input permissions
+coltdeck devices          List phones adb can see, and whether the app is installed
+coltdeck launch           Start the deck app on the connected phone
 coltdeck install-hooks    Wire hooks into Claude Code settings
   --project [dir]         Project scope instead of user scope
   --events-only           Mirror events but never gate on the phone
